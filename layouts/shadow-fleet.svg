@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs>
+    <radialGradient id="aura" cx="0.6" cy="0.45" r="0.7">
+      <stop offset="0" stop-color="#3a0f6e"/>
+      <stop offset="1" stop-color="#08020f"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#aura)"/>
+  <!-- sidebar -->
+  <rect width="70" height="200" fill="#12061f" opacity="0.9"/>
+  <rect x="8" y="8" width="9" height="9" fill="none" stroke="#b040ff"/>
+  <rect x="11" y="11" width="3" height="3" fill="#b040ff"/>
+  <text x="21" y="15" font-family="sans-serif" font-size="7" font-weight="bold" fill="#e6dcff">SYSTEM</text>
+  <line x1="0" y1="22" x2="70" y2="22" stroke="#9000d0"/>
+  <circle cx="12" cy="33" r="3" fill="#c77dff"/><rect x="18" y="31" width="44" height="4" fill="#c77dff" opacity="0.7"/>
+  <circle cx="12" cy="44" r="3" fill="#ff3b6b"/><rect x="18" y="42" width="44" height="4" fill="#ff3b6b" opacity="0.7"/>
+  <circle cx="12" cy="55" r="3" fill="#7a6a9e"/><rect x="18" y="53" width="44" height="4" fill="#7a6a9e" opacity="0.7"/>
+  <rect x="8" y="120" width="54" height="5" fill="#3a1466"/>
+  <rect x="8" y="131" width="54" height="5" fill="#3a1466"/>
+  <!-- tabs -->
+  <rect x="78" y="6" width="40" height="10" fill="#2a0d52" stroke="#b040ff" stroke-width="1"/>
+  <rect x="122" y="6" width="40" height="10" fill="#0e0420" stroke="#3a1466"/>
+  <!-- panes: System windows with corner brackets -->
+  <g fill="#0e0420" fill-opacity="0.75">
+    <rect x="78" y="22" width="140" height="162" stroke="#b040ff" stroke-width="1.5"/>
+    <rect x="224" y="22" width="88" height="78" stroke="#3a1466"/>
+    <rect x="224" y="106" width="88" height="78" stroke="#3a1466"/>
+  </g>
+  <g stroke="#e6dcff" stroke-width="2" fill="none">
+    <path d="M78 30 V22 H86"/><path d="M210 22 H218 V30"/>
+    <path d="M78 176 V184 H86"/><path d="M210 184 H218 V176"/>
+  </g>
+  <text x="86" y="36" font-family="sans-serif" font-size="8" font-weight="bold" fill="#e6dcff">[ SYSTEM ]</text>
+  <text x="86" y="50" font-family="monospace" font-size="7" fill="#b9a6e0">monarch</text>
+  <text x="232" y="36" font-family="monospace" font-size="7" fill="#b9a6e0">igris</text>
+  <text x="232" y="120" font-family="monospace" font-size="7" fill="#b9a6e0">beru</text>
+  <!-- daily quest drawer peek -->
+  <rect x="304" y="78" width="10" height="44" fill="#0e0420" stroke="#b040ff"/>
+  <text x="306" y="90" font-family="sans-serif" font-size="7" font-weight="bold" fill="#e6dcff">!</text>
+  <!-- status strip -->
+  <rect x="70" y="190" width="250" height="10" fill="#0e0420"/>
+  <line x1="70" y1="190" x2="320" y2="190" stroke="#b040ff" stroke-opacity="0.5"/>
+  <rect x="76" y="193" width="14" height="5" fill="none" stroke="#b040ff"/>
+  <g fill="#b040ff"><rect x="94" y="194" width="5" height="3"/><rect x="100" y="194" width="5" height="3"/><rect x="106" y="194" width="5" height="3" opacity="0.3"/><rect x="112" y="194" width="5" height="3" opacity="0.3"/><rect x="118" y="194" width="5" height="3" opacity="0.3"/></g>
+</svg>

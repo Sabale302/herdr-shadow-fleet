@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <pattern id="tone" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="0.6" fill="#c79bff" opacity="0.45"/></pattern>
+    <radialGradient id="aura" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#5b1fbf" stop-opacity="0.9"/><stop offset="1" stop-color="#0a0b14" stop-opacity="0"/></radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="64" height="64" rx="10" fill="#0a0b14"/>
+  <rect width="64" height="64" rx="10" fill="url(#tone)"/>
+  <circle cx="32" cy="36" r="30" fill="url(#aura)"/>
+  <!-- great horns -->
+  <path d="M21 22 Q10 18 6 4 Q16 12 24 16 Z M43 22 Q54 18 58 4 Q48 12 40 16 Z" fill="#eef2ff" stroke="#05060b" stroke-width="0.9"/>
+  <!-- wide pauldrons with spikes -->
+  <path d="M2 64 L4 48 L10 42 L12 48 L20 46 L26 64 Z M62 64 L60 48 L54 42 L52 48 L44 46 L38 64 Z" fill="#0f1019" stroke="#eef2ff" stroke-width="1.1"/>
+  <!-- tall helm -->
+  <path d="M22 18 L32 8 L42 18 L43 42 Q40 54 32 58 Q24 54 21 42 Z" fill="#191b28" stroke="#eef2ff" stroke-width="1.3"/>
+  <path d="M32 8 L32 24" stroke="#c79bff" stroke-width="1.2"/>
+  <!-- T visor -->
+  <path d="M22 29 L42 29 L42 33 L34 33 L34 48 L30 48 L30 33 L22 33 Z" fill="#05060b"/>
+  <g filter="url(#glow)">
+    <path d="M24 30.2 L29.5 30.2 L29.5 31.8 L24 31.8 Z" fill="#c79bff"/>
+    <path d="M40 30.2 L34.5 30.2 L34.5 31.8 L40 31.8 Z" fill="#c79bff"/>
+  </g>
+  <!-- crown studs -->
+  <circle cx="26" cy="22" r="1.2" fill="#c79bff"/><circle cx="38" cy="22" r="1.2" fill="#c79bff"/>
+  <path d="M2 28 L9 30 M2 36 L8 37 M62 28 L55 30 M62 36 L56 37" stroke="#c79bff" stroke-width="0.8" opacity="0.7"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="9.5" fill="none" stroke="#c79bff" stroke-width="1.5"/>
+</svg>

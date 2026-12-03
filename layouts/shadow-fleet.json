@@ -1,0 +1,200 @@
+{
+  "id": "root",
+  "type": "row",
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "children": [
+        {
+          "id": "brand",
+          "type": "block",
+          "content": {
+            "mod": "shadow-chrome"
+          },
+          "size": {
+            "px": 46
+          },
+          "window_drag": true
+        },
+        {
+          "id": "sidebar-lists",
+          "type": "column",
+          "children": [
+            {
+              "id": "agents",
+              "type": "block",
+              "content": {
+                "mod": "shadow-agents"
+              },
+              "size": {
+                "weight": 3
+              },
+              "min": 120
+            },
+            {
+              "id": "spaces",
+              "type": "block",
+              "content": {
+                "mod": "shadow-spaces"
+              },
+              "size": {
+                "weight": 2
+              },
+              "min": 90
+            }
+          ],
+          "divider": {
+            "width": 1,
+            "color": "border"
+          }
+        },
+        {
+          "id": "sidebar-footer",
+          "type": "block",
+          "content": {
+            "mod": "shadow-chrome",
+            "props": {
+              "footer": true
+            }
+          },
+          "size": {
+            "px": 69
+          }
+        }
+      ],
+      "size": {
+        "px": 280
+      },
+      "min": 44,
+      "max": 480,
+      "background": "#12061f73",
+      "resizable": false
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "children": [
+        {
+          "id": "tabs",
+          "type": "block",
+          "content": {
+            "mod": "shadow-tabs"
+          },
+          "size": {
+            "px": 42
+          },
+          "window_drag": true
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "children": [
+            {
+              "id": "main-wrap",
+              "type": "row",
+              "resizable": false,
+              "gap": 12,
+              "children": [
+                {
+                  "id": "main",
+                  "type": "block",
+                  "content": {
+                    "tab": "active",
+                    "pane": {
+                      "header": {
+                        "content": {
+                          "mod": "shadow-pane"
+                        },
+                        "reveal": "always",
+                        "height": 40,
+                        "position": "top"
+                      },
+                      "background": "#282a3600",
+                      "border": {
+                        "width": 1,
+                        "color": "border"
+                      },
+                      "focus": {
+                        "width": 2,
+                        "color": "accent"
+                      },
+                      "veil": 0.30000001192092896,
+                      "radius": 0,
+                      "gap": 8,
+                      "lone": false
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "children": [
+                {
+                  "id": "panel-body",
+                  "type": "stack",
+                  "children": [
+                    {
+                      "id": "files",
+                      "type": "block",
+                      "content": {
+                        "mod": "files"
+                      }
+                    },
+                    {
+                      "id": "changes",
+                      "type": "block",
+                      "content": {
+                        "mod": "changes"
+                      }
+                    }
+                  ],
+                  "active": "changes"
+                }
+              ],
+              "size": {
+                "px": 368
+              },
+              "min": 280,
+              "max": 900,
+              "hidden": true
+            }
+          ],
+          "padding": 8,
+          "gap": 8
+        }
+      ],
+      "resizable": false
+    }
+  ],
+  "background": {
+    "image": "backgrounds/shadow-royal.png",
+    "fit": "cover"
+  },
+  "theme": "shadow-violet",
+  "toast": "shadow-toast",
+  "colors": {
+    "accent": "#9000d0",
+    "border": "#3a1466",
+    "canvas": "#08020f00",
+    "background": "#08020f00"
+  },
+  "font": "JetBrains Mono",
+  "font_size": 14,
+  "ui_font": "Bahnschrift",
+  "terminal_padding": [
+    12,
+    10
+  ],
+  "terminal_opacity": 0.35,
+  "divider": {
+    "width": 1,
+    "color": "border"
+  },
+  "titlebar": "none",
+  "preview": "layouts/shadow-fleet.svg",
+  "terminal_menu": "shadow-menu",
+  "window_blur": true
+}
