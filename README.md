@@ -16,6 +16,8 @@ Ask your agent in Herdr to add this layout from its GitHub URL, or copy by hand:
 
 On Windows, `shadow-toast` runs PowerShell (`bin/shadow-popup.ps1`) to show a popup when
 Herdr is not the active window. See **Watch out** in [RECIPE.md](RECIPE.md) for the one-time
-link setup.
+link setup. `shadow-vitals` also runs PowerShell (`mods/shadow-vitals/vitals.ps1`) every 5
+seconds for the sidebar's CPU, memory, GPU and network panel. On macOS and Linux that panel
+shows "Windows only".
 
 The full build brief is in [RECIPE.md](RECIPE.md).

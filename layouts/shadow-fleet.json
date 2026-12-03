@@ -50,6 +50,16 @@
           }
         },
         {
+          "id": "vitals",
+          "type": "block",
+          "content": {
+            "mod": "shadow-vitals"
+          },
+          "size": {
+            "px": 178
+          }
+        },
+        {
           "id": "sidebar-footer",
           "type": "block",
           "content": {
@@ -59,7 +69,7 @@
             }
           },
           "size": {
-            "px": 69
+            "px": 40
           }
         }
       ],

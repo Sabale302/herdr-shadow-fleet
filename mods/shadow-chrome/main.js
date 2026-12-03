@@ -43,10 +43,12 @@ export default class WorkspaceChrome extends View {
         .on_click(action).child(svg(`mods/shadow-chrome/${icon}.svg`).size(14))
         .when(!collapsed, el => el.child(label));
       const ready = div().size(6).bg(SYS.frame).loop("opacity", { from: 0.3, to: 1, period: 1600 });
-      return v_flex().size_full().bg(SYS.fill + "cc").border_t(1).border_color(SYS.frame + "55").px(8).pt(4).pb(8).text_size(13)
-        .when(collapsed, el => el.px(0).items_center())
+      // One line: Settings on the left, Add machine on the right. The rail stacks the two icons.
+      return (collapsed ? v_flex() : h_flex()).size_full().bg(SYS.fill + "cc").border_t(1).border_color(SYS.frame + "55").px(8).gap(4).items_center().text_size(13)
+        .when(collapsed, el => el.px(0).justify_center())
         .child(row("settings", "settings", "Settings", false, () => run("app.settings"))
           .when(Boolean(updates().app.ready), el => el.child(collapsed ? ready.absolute().top(5).right(6) : ready)))
+        .when(!collapsed, el => el.child(div().flex_1()))
         .child(row("machine", "plus", "Add machine", true, () => run("mod.open", { name: "machine-add" })));
     }
     // The System mark: a framed square with a glowing core, "SYSTEM" over "SHADOW FLEET".
