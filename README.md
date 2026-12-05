@@ -5,6 +5,28 @@ shadow with a portrait, summoned with an "[ ARISE ]" window.
 
 ![Shadow Fleet](preview.png)
 
+## Screenshots
+
+**Summon a shadow.** A new agent tab opens with an "[ ARISE ]" window.
+
+![BERU has been summoned](screenshots/arise.png)
+
+**Quest complete.** A toast with the shadow's portrait when an agent finishes.
+
+![Quest complete toast](screenshots/toast-done.png)
+
+**Alert.** A red toast when an agent needs you. Click it to go to that agent.
+
+![Alert toast](screenshots/toast-alert.png)
+
+**Summon menu.** The `+` button: a terminal, an agent, a new space or a worktree.
+
+![Summon menu](screenshots/summon-menu.png)
+
+**Pane menu.** Right-click a pane to rename, split, zoom or close it.
+
+![Pane menu](screenshots/pane-menu.png)
+
 ## Install
 
 Ask your agent in Herdr to add this layout from its GitHub URL, or copy by hand:
