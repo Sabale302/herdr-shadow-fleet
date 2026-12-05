@@ -3,15 +3,36 @@
 // process that holds the most memory. Shown only here: no other mod repeats it.
 // Layout: block { mod: "shadow-vitals" } in the sidebar, above the footer.
 // Data: vitals.ps1 (Windows CIM queries, about 3 s) every POLL_MS; a slow read is never doubled.
+// Also the ONE watcher of skill-merge events: bin/shadow-absorb.ps1 writes events/absorb.json
+// { id, from, into, at }; this copy opens shadow-absorb once per id (last id in shared
+// "shadow.absorb") and skips events older than EVENT_MAX_AGE_MS (written while Herdr was closed).
 // SYS palette: keep in sync with shadow-toast / shadow-menu / shadow-status / shadow-chrome.
 
 import { View, div } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
-import { exec, appHome, layout, checking, window } from "herdr";
+import { exec, appHome, layout, checking, window, readTextFile, watchFolder, shared, setShared, openOverlay } from "herdr";
 
 const SYS = { frame: "#b040ff", glow: "#9000d0", fill: "#0e0420", hover: "#1a0836", text: "#e6dcff", soft: "#b9a6e0", dim: "#7a6a9e", alert: "#ff3b6b", work: "#c77dff" };
 const POLL_MS = 5000;
 const HOT = 85; // percent: a bar turns to the alert colour above this
+const ABSORB_KEY = "shadow.absorb";
+const EVENT_MAX_AGE_MS = 60000;
+const EVENT_RETRY_MS = 5000; // no events folder yet: look again after this
+// The event file comes from outside the app: keep only short, plain names.
+const clip = (v) => String(v ?? "").replace(/[^\w\/.\- ]/g, "").slice(0, 24);
+
+// Opens shadow-absorb for a new events/absorb.json; each id plays once.
+async function checkAbsorb() {
+  const text = await readTextFile(`${appHome()}/events/absorb.json`);
+  if (!text) return;
+  let e;
+  try { e = JSON.parse(text); } catch { return; } // half-written: the next change reads it again
+  const id = clip(e?.id);
+  if (!id || id === shared(ABSORB_KEY)?.last) return;
+  setShared(ABSORB_KEY, { last: id });
+  if (!(Date.now() - Number(e.at) < EVENT_MAX_AGE_MS)) return;
+  openOverlay({ mod: "shadow-absorb", kind: "dialog", frame: "none", width: 420, height: 150, props: { from: clip(e.from), into: clip(e.into) } });
+}
 
 function find(node, id) {
   if (node?.id === id) return node;
@@ -46,6 +67,15 @@ export default class ShadowVitals extends View {
     if (checking()) return; // no process calls during `herdr-app check`
     this.read(cx);
     cx.timer.every(POLL_MS, (cx) => this.read(cx));
+    // cx.sleep each turn: a reloaded build's loop ends there, and a burst of writes settles.
+    cx.spawn(async (cx) => {
+      const dir = `${appHome()}/events`;
+      for (;;) {
+        await cx.sleep(100);
+        await checkAbsorb().catch(() => {});
+        try { await watchFolder(dir); } catch { await cx.sleep(EVENT_RETRY_MS); }
+      }
+    });
   }
 
   read(cx) {

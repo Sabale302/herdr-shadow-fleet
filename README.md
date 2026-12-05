@@ -19,6 +19,11 @@ shadow with a portrait, summoned with an "[ ARISE ]" window.
 
 ![Alert toast](screenshots/toast-alert.png)
 
+**Skill absorbed.** When you merge one agent skill into another, an "[ ABSORBED ]" window
+shows the old skill move into the new one. Run `bin/shadow-absorb.ps1 -From /wiki -Into sage`.
+
+![/WIKI has been absorbed into SAGE](screenshots/absorb.png)
+
 **Summon menu.** The `+` button: a terminal, an agent, a new space or a worktree.
 
 ![Summon menu](screenshots/summon-menu.png)
@@ -40,6 +45,7 @@ On Windows, `shadow-toast` runs PowerShell (`bin/shadow-popup.ps1`) to show a po
 Herdr is not the active window. See **Watch out** in [RECIPE.md](RECIPE.md) for the one-time
 link setup. `shadow-vitals` also runs PowerShell (`mods/shadow-vitals/vitals.ps1`) every 5
 seconds for the sidebar's CPU, memory, GPU and network panel. On macOS and Linux that panel
-shows "Windows only".
+shows "Windows only". `shadow-vitals` also watches `~/.config/herdr-app/events/`:
+`bin/shadow-absorb.ps1` writes an event there, and `shadow-vitals` opens `shadow-absorb` once.
 
 The full build brief is in [RECIPE.md](RECIPE.md).

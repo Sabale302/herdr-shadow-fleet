@@ -85,11 +85,14 @@ BELLION `#c79bff`, TUSK `#ff9a3d`, IRON `#ffd23d`, TANK `#a6ff4d`, KAISEL `#ff5f
   `shadow-pane` (copy of the shipped `pane` header, holds `avatars/*.svg`),
   `shadow-new-menu`, `shadow-arise`, `shadow-menu`, `shadow-toast` (banners in
   `banners/*.png`, made by `banners/make.sh`), `shadow-vitals` (system activity, reads
-  `vitals.ps1`).
+  `vitals.ps1`; also the one watcher of `events/absorb.json`), `shadow-absorb` (the
+  "[ ABSORBED ]" window for a skill merge, written by `bin/shadow-absorb.ps1`; the last
+  event id is kept in shared `shadow.absorb` so each event plays once).
 - Shipped mods it uses: `files`, `changes`, `picker`, `machine-add`, `worktree`, and the
   `workspace-chrome` branch icon.
 - `herdr` calls: `agents`, `panes`, `spaces`, `run("tab.new" | "pane.rename" |
-  "agent.focus" | "space.new" | "mod.open")`, `openOverlay`, `shared`, `exec`.
+  "agent.focus" | "space.new" | "mod.open")`, `openOverlay`, `shared`, `setShared`, `exec`,
+  `readTextFile`, `watchFolder`.
 - Programs it runs: `git` (`shadow-spaces`, read-only: branch and ahead/behind),
   `powershell.exe` (`shadow-toast`, Windows only, for the popup; `shadow-vitals`, Windows
   only, every 5s: `vitals.ps1` reads CIM classes `Win32_Processor`,
