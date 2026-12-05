@@ -6,7 +6,7 @@
   "ansi": [
     "#0c0418", "#ff3b6b", "#3fe0c5", "#ffd166",
     "#7a5cff", "#9000d0", "#c77dff", "#d8cdf2",
-    "#2e1452", "#ff6b8e", "#6ff5dc", "#ffe08a",
+    "#9483c0", "#ff6b8e", "#6ff5dc", "#ffe08a",
     "#9d8aff", "#b040ff", "#dcb0ff", "#ffffff"
   ],
   "colors": { "accent": "#9000d0" }
